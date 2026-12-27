@@ -62,6 +62,41 @@
             padding-top: 2cqw;
             min-width: 0;
         }
+
+        @media (max-width: 700px) {
+            .tour {
+                max-width: 495px;
+            }
+
+            .tour-layout {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
+                font-size: 16px;
+            }
+
+            .tour-controls {
+                margin-top: 8px;
+            }
+
+            .tour-controls button {
+                width: 56px;
+                height: 44px;
+                border-width: 2px;
+                font-size: 28px;
+            }
+
+            .tour-comment {
+                padding-top: 0;
+            }
+
+            .tour-comment h1 {
+                margin-bottom: 0.75em;
+            }
+
+            .tour-comment p {
+                margin-bottom: 0;
+            }
+        }
     </style>
 </head>
 <body>
