@@ -5,6 +5,116 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>WheelSquad - App Tour</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .tour {
+            width: 100%;
+            max-width: 900px;
+            margin-inline: auto;
+            container-type: inline-size;
+        }
+
+        .tour-layout {
+            display: grid;
+            grid-template-columns: 48% 47%;
+            gap: 5%;
+            align-items: start;
+            font-size: 2.4cqw;
+        }
+
+        .tour-image {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .tour-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 2cqw;
+        }
+
+        .tour-controls button {
+            display: grid;
+            place-items: center;
+            width: 10cqw;
+            height: 6cqw;
+            padding: 0;
+            border: 0.3cqw solid currentColor;
+            background: transparent;
+            color: inherit;
+            font: 400 4cqw/1 monospace;
+            cursor: pointer;
+        }
+
+        .tour-controls button:enabled:hover,
+        .tour-controls button:focus-visible {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .tour-controls button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .tour-comment {
+            padding-top: 2cqw;
+            min-width: 0;
+        }
+    </style>
 </head>
-<body></body>
+<body>
+    <main class="tour" aria-label="App tour">
+        <div class="tour-layout">
+            <div>
+                <img id="tour-image" class="tour-image" width="495" height="875" alt="">
+                <div class="tour-controls" aria-label="Tour navigation">
+                    <button id="previous" type="button" aria-label="Previous step" disabled>&larr;</button>
+                    <span id="step-counter" aria-live="polite"></span>
+                    <button id="next" type="button" aria-label="Next step" disabled>&rarr;</button>
+                </div>
+            </div>
+            <div class="tour-comment" aria-live="polite">
+                <h1 id="step-title"></h1>
+                <p id="step-comment"></p>
+            </div>
+        </div>
+    </main>
+    <script>
+        const steps = [
+            {
+                image: "assets/apptour/01-empty-garage.webp",
+                alt: "WheelSquad Garage screen with no vehicles added yet",
+                title: "Your first vehicle",
+                comment: "We start with an empty garage. Press the Add Vehicle button to create your first vehicle."
+            }
+        ];
+
+        const screenshot = document.getElementById("tour-image");
+        const title = document.getElementById("step-title");
+        const comment = document.getElementById("step-comment");
+        const counter = document.getElementById("step-counter");
+        const previous = document.getElementById("previous");
+        const next = document.getElementById("next");
+        let currentStep = 0;
+
+        function showStep(index) {
+            if (index < 0 || index >= steps.length) return;
+            currentStep = index;
+            const step = steps[currentStep];
+            screenshot.src = step.image;
+            screenshot.alt = step.alt;
+            title.textContent = step.title;
+            comment.textContent = step.comment;
+            counter.textContent = (currentStep + 1) + " / " + steps.length;
+            previous.disabled = currentStep === 0;
+            next.disabled = currentStep === steps.length - 1;
+        }
+
+        previous.addEventListener("click", () => showStep(currentStep - 1));
+        next.addEventListener("click", () => showStep(currentStep + 1));
+        showStep(0);
+    </script>
+</body>
 </html>
