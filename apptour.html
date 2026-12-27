@@ -27,6 +27,18 @@
             height: auto;
         }
 
+        .tour-image[hidden] {
+            display: none;
+        }
+
+        .tour-layout.is-final {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .tour-end {
+            margin-bottom: 2em;
+        }
+
         .tour-controls {
             display: flex;
             align-items: center;
@@ -101,16 +113,20 @@
 </head>
 <body>
     <main class="tour" aria-label="App tour">
-        <div class="tour-layout">
+        <div id="tour-layout" class="tour-layout">
             <div>
                 <img id="tour-image" class="tour-image" width="495" height="875" alt="">
+                <div id="tour-end" class="tour-end" hidden>
+                    <h1 id="end-title"></h1>
+                    <a id="end-link"></a>
+                </div>
                 <div class="tour-controls" aria-label="Tour navigation">
                     <button id="previous" type="button" aria-label="Previous step" disabled>&larr;</button>
                     <span id="step-counter" aria-live="polite"></span>
                     <button id="next" type="button" aria-label="Next step" disabled>&rarr;</button>
                 </div>
             </div>
-            <div class="tour-comment" aria-live="polite">
+            <div id="tour-comment" class="tour-comment" aria-live="polite">
                 <h1 id="step-title"></h1>
                 <p id="step-comment"></p>
             </div>
@@ -261,10 +277,20 @@
                 alt: "Data Backup settings with Export Data, Import Data and Backup Options",
                 title: "Keep your data safe",
                 comment: "Don't worry, your progress and all your entries can be backed up! WheelSquad offers local backups and optional cloud backups to your own Google Drive or Dropbox account. Both manual and scheduled automatic backups are possible, and you can restore your data on another device."
+            },
+            {
+                title: "READY?",
+                link: "https://play.google.com/store/apps/details?id=com.wheelsquad.app",
+                linkText: "GET WHEELSQUAD ON GOOGLE PLAY"
             }
         ];
 
         const screenshot = document.getElementById("tour-image");
+        const layout = document.getElementById("tour-layout");
+        const commentary = document.getElementById("tour-comment");
+        const ending = document.getElementById("tour-end");
+        const endTitle = document.getElementById("end-title");
+        const endLink = document.getElementById("end-link");
         const title = document.getElementById("step-title");
         const comment = document.getElementById("step-comment");
         const counter = document.getElementById("step-counter");
@@ -276,10 +302,22 @@
             if (index < 0 || index >= steps.length) return;
             currentStep = index;
             const step = steps[currentStep];
-            screenshot.src = step.image;
-            screenshot.alt = step.alt;
-            title.textContent = step.title;
-            comment.textContent = step.comment;
+            const isFinal = Boolean(step.link);
+            layout.classList.toggle("is-final", isFinal);
+            screenshot.hidden = isFinal;
+            commentary.hidden = isFinal;
+            ending.hidden = !isFinal;
+
+            if (isFinal) {
+                endTitle.textContent = step.title;
+                endLink.href = step.link;
+                endLink.textContent = step.linkText;
+            } else {
+                screenshot.src = step.image;
+                screenshot.alt = step.alt;
+                title.textContent = step.title;
+                comment.textContent = step.comment;
+            }
             counter.textContent = (currentStep + 1) + " / " + steps.length;
             previous.disabled = currentStep === 0;
             next.disabled = currentStep === steps.length - 1;
